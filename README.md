@@ -9,9 +9,9 @@
 
 ## 📸 Preview
 
-Here is a preview of the interactive HTML toolpath viewer:
+Here is a preview of the generated toolpaths:
 
-![Pattern Viewer Preview](docs/images/pattern-viewer-preview.png)
+![Pattern Viewer Preview](docs/images/pattern-viewer-preview.jpg)
 
 ## 📖 What is this project?
 
@@ -35,65 +35,71 @@ The project supports two build modes:
 - ✂️ **Region-aware line clipping** (Clips open line segments against polygon boundaries)
 - 🧠 **Dual-mode architecture** (Native Clipper2 path or zero-dependency fallback)
 - 🖨 **G-code output** (Standard CNC/3D printer commands with Z-hop travel moves)
-- 🌐 **Interactive HTML viewer** (Lightweight browser-based preview for generated patterns)
 
 ## 📁 Project Structure
 
-```text
+~~~text
 cpp-multi-pattern-gcode/
 ├── src/
 │   └── pattern_generator.cpp
-├── viewer/
-│   └── toolpath_viewer.html
 ├── samples/
 │   └── sample_toolpaths.gcode
 ├── docs/
 │   └── images/
-│       └── pattern-viewer-preview.png
+│       └── pattern-viewer-preview.jpg
 ├── .gitignore
 ├── LICENSE
 └── README.md
-🚀 Quick Start
-Prerequisites
-C++17 compiler: g++, clang++, or MSVC
+~~~
 
-Optional: Clipper2 library
+## 🚀 Quick Start
 
-Optional: Web browser for the HTML viewer
+### Prerequisites
+- C++17 compiler: `g++`, `clang++`, or MSVC
+- Optional: Clipper2 library
 
-Build without Clipper2 (standalone fallback)
-bash
+### Build without Clipper2 (standalone fallback)
+~~~bash
 g++ -std=c++17 -O2 src/pattern_generator.cpp -o multi_pattern_gcode
-Build with Clipper2
-bash
+~~~
+
+### Build with Clipper2
+~~~bash
 g++ -std=c++17 -O2 -DUSE_CLIPPER2 \
   -I/path/to/Clipper2/CPP/Clipper2Lib/include \
   src/pattern_generator.cpp \
   /path/to/Clipper2/CPP/build/Clipper2Lib/libClipper2.a \
   -o multi_pattern_gcode
-Run
-bash
+~~~
+
+### Run
+~~~bash
 ./multi_pattern_gcode
-The program writes output/patterns.gcode. You can open viewer/toolpath_viewer.html in any modern browser to view the generated patterns interactively.
+~~~
+The program writes `output/patterns.gcode`. You can preview the generated toolpaths using any standard G-code viewer (e.g., [ncviewer.com](https://ncviewer.com/)).
 
-🔧 Configuration
-Core parameters are defined in src/pattern_generator.cpp:
+## 🔧 Configuration
 
-cpp
+Core parameters are defined in `src/pattern_generator.cpp`:
+
+~~~cpp
 const double SPACING = 1.5;    // mm — line / cell spacing
 const double FEED    = 1200.0; // mm/min — cutting feed
 const double TRAVEL  = 3000.0; // mm/min — rapid travel
 const double Z_CUT   = 0.0;    // Z height while cutting
 const double Z_HOP   = 1.0;    // Z height while hopping
-🧠 Design Decisions
-Dual-mode Clipper2 / pure C++: Clipper2 provides robust exact Boolean operations. The fallback keeps the project buildable without external dependencies.
+~~~
 
-Coordinate scaling: Input millimetre values are scaled by 1000 for Clipper2's integer arithmetic (1 μm resolution).
+## 🧠 Design Decisions
 
-Z-hop in G-code: Lifts the tool between disconnected segments to avoid dragging during rapid travel.
+- **Dual-mode Clipper2 / pure C++**: Clipper2 provides robust exact Boolean operations. The fallback keeps the project buildable without external dependencies.
+- **Coordinate scaling**: Input millimetre values are scaled by `1000` for Clipper2's integer arithmetic (1 μm resolution).
+- **Z-hop in G-code**: Lifts the tool between disconnected segments to avoid dragging during rapid travel.
 
-🤝 Contributing
+## 🤝 Contributing
+
 Contributions are welcome. Feel free to fork the repository, open issues, or submit pull requests.
 
-📄 License
+## 📄 License
+
 MIT © 2026 Mohammad Al-Shahrour
