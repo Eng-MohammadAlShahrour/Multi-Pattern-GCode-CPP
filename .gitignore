@@ -1,0 +1,6 @@
+build/
+*.exe
+*.o
+*.obj
+output/*.gcode
+!samples/*.gcode
